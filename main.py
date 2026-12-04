@@ -6,6 +6,12 @@ Standard library only; the drawing lives in draw.py beside this file.
 """
 
 import os
+import sys
+
+# The grader runs `python3 -P -s /bot/main.py`: -P keeps /bot off sys.path
+# and the working directory is /, so `from draw import render` fails unless
+# the script's own directory is on the path first.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from draw import render
 
